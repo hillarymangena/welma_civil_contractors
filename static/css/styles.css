@@ -1,0 +1,461 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #1A1A1A; /* Black */
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1A1A1A; /* Black */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between logo and phone number */
+}
+
+.logo img {
+    height: 80px; /* Increased from 50px for better visibility */
+}
+
+.phone-number {
+    color: #D4A017; /* Gold, matching nav links */
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.phone-number i {
+    margin-right: 5px; /* Space between icon and number */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 20px;
+}
+
+.nav-links a {
+    color: #D4A017; /* Gold */
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #4A90E2; /* Light Blue */
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    background: #D4A017; /* Gold */
+    width: 25px;
+    height: 3px;
+    margin: 2px 0;
+    transition: all 0.3s ease;
+}
+
+/* Slideshow */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #FFFFFF; /* White for contrast */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+/* Services Section */
+.services {
+    padding: 50px 5%;
+    background-color: #F5F5F5; /* Light gray for contrast */
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #1A1A1A;
+}
+
+.services-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.service-card {
+    flex: 1;
+    max-width: 30%;
+    text-align: center;
+}
+
+.service-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #1A1A1A;
+}
+
+.service-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    color: #FFFFFF;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    width: 80%;
+    text-align: center;
+}
+
+.service-description {
+    margin-top: 15px;
+    text-align: left;
+    min-height: 120px;
+}
+
+.service-description p {
+    font-size: 1rem;
+    color: #1A1A1A;
+    text-align: justify;
+}
+
+.full-desc.hidden {
+    display: none;
+}
+
+.read-more {
+    color: #4A90E2; /* Light Blue */
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    display: inline-block;
+    margin-top: 10px;
+    text-align: left;
+}
+
+.read-more:hover {
+    color: #D4A017; /* Gold */
+}
+
+/* About Section */
+.about {
+    padding: 50px 5%;
+    background-color: #F5F5F5; /* Match Services section */
+}
+
+.about h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #1A1A1A;
+}
+
+.about-content {
+    display: flex;
+    align-items: stretch;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.about-image {
+    flex: 1;
+    max-width: 40%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: #1A1A1A;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact Section */
+.contact {
+    padding: 50px 5%;
+    background-color: #F5F5F5; /* Match Services and About */
+}
+
+.contact h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #1A1A1A;
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1A1A1A;
+    text-align: justify;
+}
+
+.form-group .required {
+    color: #D4A017; /* Gold for required fields */
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #4A90E2; /* Light Blue */
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #D4A017; /* Gold on focus */
+}
+
+.send-button {
+    display: block;
+    width: 150px;
+    padding: 10px;
+    background-color: #4A90E2; /* Light Blue */
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0 auto;
+    transition: background-color 0.3s ease;
+}
+
+.send-button:hover {
+    background-color: #D4A017; /* Gold on hover */
+}
+
+.form-message {
+    text-align: center;
+    font-size: 1rem;
+    color: #1A1A1A;
+    margin-top: 20px;
+}
+
+.form-message.hidden {
+    display: none;
+}
+
+/* Section Divider */
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #CCCCCC; /* Light gray, faint but visible */
+    margin: 20px 0;
+}
+
+/* Footer */
+.footer {
+    background-color: #1A1A1A; /* Black, matching navbar */
+    padding: 20px 5%;
+    text-align: center;
+}
+
+.footer p {
+    color: #D4A017; /* Gold, matching navbar links */
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #1A1A1A;
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .logo {
+        flex-direction: column; /* Stack logo and phone number on mobile */
+        align-items: flex-start;
+    }
+
+    .logo img {
+        height: 60px; /* Slightly reduced on mobile for better fit */
+    }
+
+    .phone-number {
+        font-size: 0.8rem; /* Slightly smaller on mobile */
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-text p {
+        font-size: 1.2rem;
+    }
+
+    .services-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .service-card {
+        max-width: 100%;
+    }
+
+    .service-description {
+        min-height: auto;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .about-image {
+        max-width: 100%;
+        height: 300px;
+    }
+
+    .about-text {
+        justify-content: flex-start;
+    }
+}
+
+/* Placeholder Sections */
+section:not(.hero, .services, .about, .contact) {
+    padding: 50px 5%;
+    min-height: 100vh;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+}
